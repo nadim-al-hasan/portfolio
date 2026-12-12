@@ -497,6 +497,27 @@
   .poem .poem-body{text-align:left;max-width:560px;margin:0 auto;font-size:clamp(17px,2.4vw,20px);line-height:2.05}
   .poem .poem-body p{margin:0 0 1.6em}
   .poem .poem-body p:last-child{margin-bottom:0}
+  .writing-card{cursor:pointer}
+  .writing-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  .writing-open{display:inline-block;margin-top:14px;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .writing-overlay{position:fixed;inset:0;z-index:300;background:var(--bg);overflow-y:auto;padding:0 20px 72px}
+  .writing-overlay[hidden]{display:none}
+  .writing-top{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:16px;padding:20px 0 14px;border-bottom:1px solid var(--line,rgba(0,0,0,.12));z-index:2}
+  .writing-crumb{flex:1;font-family:"Bebas Neue",sans-serif;letter-spacing:.14em;font-size:18px;color:var(--accent)}
+  .writing-back,.writing-close{background:none;border:2px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .writing-back[hidden]{display:none}
+  .writing-view{max-width:820px;margin:0 auto;padding-top:44px}
+  .writing-view[hidden]{display:none}
+  .writing-title{font-family:"Bebas Neue",sans-serif;font-size:clamp(44px,8vw,72px);letter-spacing:.04em;line-height:1;margin:0 0 34px;color:var(--ink,inherit)}
+  .writing-title[lang="bn"]{font-family:"Noto Serif Bengali",serif;font-weight:700;letter-spacing:0}
+  .writing-option{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--surface,#fff);border:2px solid var(--accent);border-radius:14px;padding:26px 28px;font-family:"Noto Serif Bengali",serif;font-size:clamp(24px,4.5vw,34px);font-weight:700;color:var(--accent);cursor:pointer;transition:transform .25s ease,background-color .25s ease,color .25s ease}
+  .writing-option:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
+  .poem-page-card{display:block;width:100%;text-align:center;background:#fdf8ee;border:1px solid #e7dcc4;border-radius:6px;box-shadow:0 18px 44px rgba(60,30,20,.14);padding:clamp(36px,7vw,60px) 24px;font-family:"Noto Serif Bengali",serif;color:#2b2118;cursor:pointer;transition:transform .25s ease}
+  .poem-page-card:hover{transform:translateY(-4px)}
+  .poem-page-name{display:block;font-size:clamp(32px,6vw,48px);font-weight:700;line-height:1.35}
+  .poem-page-author{display:block;margin-top:10px;font-size:15px;color:#8a7355}
+  .poem-page-open{display:inline-block;margin-top:26px;font-size:17px;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .writing-view .poem{margin-top:0}
   @media (prefers-reduced-motion:reduce){
     .logo-orbit,.logo-n,.cute-emoji{animation:none}
     .bio-data-panel{animation:none}
@@ -620,10 +641,10 @@
           <h3>DIGITAL CREATION</h3>
           <p>Original digital content created for online audiences.</p>
         </article>
-        <article class="card reveal">
+        <article class="card reveal writing-card" id="writingCard" tabindex="0" role="button" aria-label="Open Writing">
           <div class="card-visual" aria-hidden="true"><span class="num">02</span></div>
           <h3>WRITING</h3>
-          <p>Stories, articles and written pieces crafted with meaning.</p><a class="poem-link" href="#poem">Read my poem ↓</a>
+          <p>Stories, articles and written pieces crafted with meaning.</p><span class="writing-open">Open Writing →</span>
         </article>
         <article class="card reveal">
           <div class="card-visual" aria-hidden="true"><span class="num">03</span></div>
@@ -631,41 +652,6 @@
           <p>Careful editing that sharpens every word before it reaches readers.</p>
         </article>
       </div>
-
-      <article class="poem reveal" id="poem" lang="bn">
-        <h3>শেষ বার্তা</h3>
-        <p class="poem-author">— জীবন্মৃত</p>
-        <div class="poem-rule" aria-hidden="true"></div>
-        <div class="poem-body">
-          <p>আমাদের আর কখনো দেখা না হোক,<br />
-          মনে না পড়ুক অর্থহীন কিছু সময়,<br />
-          হৃদয় থেকে মুছে যাক<br />
-          তোমার প্রতি আমার সব ভালোবাসা,<br />
-          ধুলো জমুক অতীতের সকল স্মৃতির গায়ে।</p>
-          <p>আমাদের আর কখনো কথা না হোক,<br />
-          নির্ঘুম না কাটুক ক্লান্ত দিনের ঘুমচোখে রাত।<br />
-          রাতগুলো তোমার হোক,<br />
-          সজীবতা ফিরে পাক তোমার মস্তিষ্ক,<br />
-          আর বিষণ্নতা মুছে যাক হৃদয় থেকে।</p>
-          <p>তুমি বরং আমাকে একেবারেই ভুলে যাও,<br />
-          ভুলে যাও কোলাহলের শহরে শান্ত বিকেল,<br />
-          বর্ষার স্তব্ধ দুপুরের গল্পগুলোও ভুলে যাও।</p>
-          <p>ভুলে যাও সেই মায়ামাখা মুহূর্তগুলো,<br />
-          কথা বলতে বলতে সকাল হওয়া রাতগুলো,<br />
-          ভুলে যাও ভেজা চোখে লেখা ক্ষুদেবার্তা,<br />
-          শান্ত গলায় বলা ‘ভালোবাসি’ শব্দটাও ভুলে যাও।</p>
-          <p>নাহ্,<br />
-          তুমি বরং আমাকে মনে রেখো—<br />
-          বেইমান, প্রতারক অথবা স্বার্থপর হিসেবে।<br />
-          অথবা তোমাকে ধ্বংসস্তূপ বানানো<br />
-          তোমার পৃথিবীর শ্রেষ্ঠ নিকৃষ্ট মানুষ হিসেবে।</p>
-          <p>তুমি আমাকে মনে রেখো<br />
-          তোমার ঘৃণা, অসম্মান আর অভিশাপে,<br />
-          খুব তুচ্ছ একটা দুঃস্বপ্ন হিসেবে।<br />
-          অথবা মনে রেখো,<br />
-          তোমার পূর্বপাপের কোনো শাস্তি হিসেবে..!</p>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -939,6 +925,121 @@
       }
       requestAnimationFrame(frame);
     }
+  })();
+</script>
+
+  <div class="writing-overlay" id="writingOverlay" hidden role="dialog" aria-modal="true" aria-label="Writing">
+    <div class="writing-top">
+      <button class="writing-back" id="writingBack" type="button" hidden>&larr; Back</button>
+      <span class="writing-crumb" id="writingCrumb">WRITING</span>
+      <button class="writing-close" id="writingClose" type="button" aria-label="Close Writing">&times;</button>
+    </div>
+    <div class="writing-view" data-view="writing">
+      <h3 class="writing-title">WRITING</h3>
+      <button class="writing-option" type="button" data-go="poems" lang="bn">
+        <span>নাদিমের কবিতা</span><span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </div>
+    <div class="writing-view" data-view="poems" hidden>
+      <h3 class="writing-title" lang="bn">নাদিমের কবিতা</h3>
+      <button class="poem-page-card" type="button" data-go="poem" lang="bn">
+        <span class="poem-page-name">শেষ বার্তা</span>
+        <span class="poem-page-author">— জীবন্মৃত</span>
+        <span class="poem-page-open">কবিতাটি পড়ুন &rsaquo;</span>
+      </button>
+    </div>
+    <div class="writing-view" data-view="poem" hidden>
+
+      <article class="poem" id="poem" lang="bn">
+        <h3>শেষ বার্তা</h3>
+        <p class="poem-author">— জীবন্মৃত</p>
+        <div class="poem-rule" aria-hidden="true"></div>
+        <div class="poem-body">
+          <p>আমাদের আর কখনো দেখা না হোক,<br />
+          মনে না পড়ুক অর্থহীন কিছু সময়,<br />
+          হৃদয় থেকে মুছে যাক<br />
+          তোমার প্রতি আমার সব ভালোবাসা,<br />
+          ধুলো জমুক অতীতের সকল স্মৃতির গায়ে।</p>
+          <p>আমাদের আর কখনো কথা না হোক,<br />
+          নির্ঘুম না কাটুক ক্লান্ত দিনের ঘুমচোখে রাত।<br />
+          রাতগুলো তোমার হোক,<br />
+          সজীবতা ফিরে পাক তোমার মস্তিষ্ক,<br />
+          আর বিষণ্নতা মুছে যাক হৃদয় থেকে।</p>
+          <p>তুমি বরং আমাকে একেবারেই ভুলে যাও,<br />
+          ভুলে যাও কোলাহলের শহরে শান্ত বিকেল,<br />
+          বর্ষার স্তব্ধ দুপুরের গল্পগুলোও ভুলে যাও।</p>
+          <p>ভুলে যাও সেই মায়ামাখা মুহূর্তগুলো,<br />
+          কথা বলতে বলতে সকাল হওয়া রাতগুলো,<br />
+          ভুলে যাও ভেজা চোখে লেখা ক্ষুদেবার্তা,<br />
+          শান্ত গলায় বলা ‘ভালোবাসি’ শব্দটাও ভুলে যাও।</p>
+          <p>নাহ্,<br />
+          তুমি বরং আমাকে মনে রেখো—<br />
+          বেইমান, প্রতারক অথবা স্বার্থপর হিসেবে।<br />
+          অথবা তোমাকে ধ্বংসস্তূপ বানানো<br />
+          তোমার পৃথিবীর শ্রেষ্ঠ নিকৃষ্ট মানুষ হিসেবে।</p>
+          <p>তুমি আমাকে মনে রেখো<br />
+          তোমার ঘৃণা, অসম্মান আর অভিশাপে,<br />
+          খুব তুচ্ছ একটা দুঃস্বপ্ন হিসেবে।<br />
+          অথবা মনে রেখো,<br />
+          তোমার পূর্বপাপের কোনো শাস্তি হিসেবে..!</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+<script>
+  (function () {
+    var overlay = document.getElementById('writingOverlay');
+    var card = document.getElementById('writingCard');
+    var back = document.getElementById('writingBack');
+    var close = document.getElementById('writingClose');
+    var crumb = document.getElementById('writingCrumb');
+    if (!overlay || !card) return;
+    var crumbs = {
+      writing: 'WRITING',
+      poems: 'WRITING › নাদিমের কবিতা',
+      poem: 'WRITING › নাদিমের কবিতা › শেষ বার্তা'
+    };
+    var stack = ['writing'];
+    function show(view) {
+      overlay.querySelectorAll('.writing-view').forEach(function (el) {
+        el.hidden = el.getAttribute('data-view') !== view;
+      });
+      crumb.textContent = crumbs[view];
+      back.hidden = stack.length < 2;
+      overlay.scrollTop = 0;
+    }
+    function open(view) {
+      stack = view === 'poem' ? ['writing', 'poems', 'poem'] : ['writing'];
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      show(stack[stack.length - 1]);
+      close.focus();
+    }
+    function shut() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      card.focus();
+    }
+    card.addEventListener('click', function () { open('writing'); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open('writing'); }
+    });
+    overlay.querySelectorAll('[data-go]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        stack.push(btn.getAttribute('data-go'));
+        show(stack[stack.length - 1]);
+      });
+    });
+    back.addEventListener('click', function () {
+      stack.pop();
+      show(stack[stack.length - 1]);
+    });
+    close.addEventListener('click', shut);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !overlay.hidden) shut();
+    });
+    if (window.location.hash === '#poem') open('poem');
   })();
 </script>
 

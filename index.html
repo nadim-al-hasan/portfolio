@@ -44,7 +44,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#f7f1f2;
@@ -483,6 +483,20 @@
     .bio-media video{max-height:560px}
     .bio-media img{height:auto;aspect-ratio:16/10}
   }
+
+  /* Poem, set like a page from a book */
+  .poem-link{display:inline-block;margin-top:14px;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+  .poem{
+    margin-top:64px;background:#fdf8ee;color:#2b2118;border:1px solid #e7dcc4;border-radius:6px;
+    box-shadow:0 18px 44px rgba(60,30,20,.14);padding:clamp(36px,7vw,72px) clamp(24px,8vw,88px);
+    font-family:"Noto Serif Bengali",serif;text-align:center;
+  }
+  .poem h3{font-size:clamp(30px,5vw,44px);font-weight:700;line-height:1.35;margin:0}
+  .poem .poem-author{margin-top:10px;font-size:15px;color:#8a7355;letter-spacing:.04em}
+  .poem .poem-rule{width:64px;height:2px;background:var(--accent);margin:26px auto 34px;border-radius:2px}
+  .poem .poem-body{text-align:left;max-width:560px;margin:0 auto;font-size:clamp(17px,2.4vw,20px);line-height:2.05}
+  .poem .poem-body p{margin:0 0 1.6em}
+  .poem .poem-body p:last-child{margin-bottom:0}
   @media (prefers-reduced-motion:reduce){
     .logo-orbit,.logo-n,.cute-emoji{animation:none}
     .bio-data-panel{animation:none}
@@ -609,7 +623,7 @@
         <article class="card reveal">
           <div class="card-visual" aria-hidden="true"><span class="num">02</span></div>
           <h3>WRITING</h3>
-          <p>Stories, articles and written pieces crafted with meaning.</p>
+          <p>Stories, articles and written pieces crafted with meaning.</p><a class="poem-link" href="#poem">Read my poem ↓</a>
         </article>
         <article class="card reveal">
           <div class="card-visual" aria-hidden="true"><span class="num">03</span></div>
@@ -617,6 +631,41 @@
           <p>Careful editing that sharpens every word before it reaches readers.</p>
         </article>
       </div>
+
+      <article class="poem reveal" id="poem" lang="bn">
+        <h3>শেষ বার্তা</h3>
+        <p class="poem-author">— জীবন্মৃত</p>
+        <div class="poem-rule" aria-hidden="true"></div>
+        <div class="poem-body">
+          <p>আমাদের আর কখনো দেখা না হোক,<br />
+          মনে না পড়ুক অর্থহীন কিছু সময়,<br />
+          হৃদয় থেকে মুছে যাক<br />
+          তোমার প্রতি আমার সব ভালোবাসা,<br />
+          ধুলো জমুক অতীতের সকল স্মৃতির গায়ে।</p>
+          <p>আমাদের আর কখনো কথা না হোক,<br />
+          নির্ঘুম না কাটুক ক্লান্ত দিনের ঘুমচোখে রাত।<br />
+          রাতগুলো তোমার হোক,<br />
+          সজীবতা ফিরে পাক তোমার মস্তিষ্ক,<br />
+          আর বিষণ্নতা মুছে যাক হৃদয় থেকে।</p>
+          <p>তুমি বরং আমাকে একেবারেই ভুলে যাও,<br />
+          ভুলে যাও কোলাহলের শহরে শান্ত বিকেল,<br />
+          বর্ষার স্তব্ধ দুপুরের গল্পগুলোও ভুলে যাও।</p>
+          <p>ভুলে যাও সেই মায়ামাখা মুহূর্তগুলো,<br />
+          কথা বলতে বলতে সকাল হওয়া রাতগুলো,<br />
+          ভুলে যাও ভেজা চোখে লেখা ক্ষুদেবার্তা,<br />
+          শান্ত গলায় বলা ‘ভালোবাসি’ শব্দটাও ভুলে যাও।</p>
+          <p>নাহ্,<br />
+          তুমি বরং আমাকে মনে রেখো—<br />
+          বেইমান, প্রতারক অথবা স্বার্থপর হিসেবে।<br />
+          অথবা তোমাকে ধ্বংসস্তূপ বানানো<br />
+          তোমার পৃথিবীর শ্রেষ্ঠ নিকৃষ্ট মানুষ হিসেবে।</p>
+          <p>তুমি আমাকে মনে রেখো<br />
+          তোমার ঘৃণা, অসম্মান আর অভিশাপে,<br />
+          খুব তুচ্ছ একটা দুঃস্বপ্ন হিসেবে।<br />
+          অথবা মনে রেখো,<br />
+          তোমার পূর্বপাপের কোনো শাস্তি হিসেবে..!</p>
+        </div>
+      </article>
     </div>
   </section>
 

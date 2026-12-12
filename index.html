@@ -44,7 +44,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#f7f1f2;
@@ -380,25 +380,17 @@
   /* ---------- logo: AH in the ring, N orbiting inside it ---------- */
   .monogram{
     position:relative;overflow:visible;
-    font-family:"Cinzel",serif;font-weight:800;font-size:21px;letter-spacing:.05em;
+    font-family:"Cinzel Decorative",serif;font-weight:900;font-size:20px;letter-spacing:.05em;
   }
   .logo-ah{position:relative;z-index:1;line-height:1}
-  .logo-orbit{
-    position:absolute;inset:3px;border-radius:50%;pointer-events:none;
-    animation:logo-orbit 7s linear infinite;
-  }
+  .logo-orbit{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2}
   .logo-n{
-    position:absolute;left:50%;top:0;
-    font-family:"Cinzel",serif;font-weight:800;font-size:11px;line-height:1;
-    padding:0 2px;background:var(--bg);border-radius:999px;
-    transform:translate(-50%,-38%);
-    animation:logo-n-upright 7s linear infinite;
+    position:absolute;left:50%;top:50%;
+    font-family:"Cinzel Decorative",serif;font-weight:900;font-size:12px;line-height:1;
+    padding:1px 3px;background:var(--bg);border-radius:999px;
+    transform:translate(-50%,-50%) translate(0,-19px);
+    will-change:transform;
     transition:background-color .3s ease,color .3s ease;
-  }
-  @keyframes logo-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-  @keyframes logo-n-upright{
-    from{transform:translate(-50%,-38%) rotate(0deg)}
-    to{transform:translate(-50%,-38%) rotate(-360deg)}
   }
   .monogram:hover .logo-n,.monogram:focus-visible .logo-n{background:var(--ink);color:#fff}
   body.menu-open .logo-n{background:var(--ink);color:#f7e9ee}
@@ -915,6 +907,36 @@
         if (video) video.pause();
       }
     });
+  })();
+</script>
+<script>
+  (function () {
+    // The N bounces diagonally inside the logo ring, wall to wall.
+    var logo = document.querySelector('.monogram');
+    var n = document.querySelector('.logo-n');
+    if (!logo || !n) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var x = 0, y = -19, vx = 36, vy = 27, last = null;
+    function frame(now) {
+      if (last === null) last = now;
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      var bound = logo.clientWidth / 2 - 11; // ring wall minus the N itself
+      x += vx * dt;
+      y += vy * dt;
+      var dist = Math.hypot(x, y);
+      if (dist > bound && dist > 0) {
+        var nx = x / dist, ny = y / dist;
+        x = nx * bound;
+        y = ny * bound;
+        var dot = vx * nx + vy * ny;
+        vx -= 2 * dot * nx;
+        vy -= 2 * dot * ny;
+      }
+      n.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   })();
 </script>
 </body>

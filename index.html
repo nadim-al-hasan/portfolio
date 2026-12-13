@@ -359,6 +359,14 @@
     .monogram{width:54px;height:54px;font-size:25px;border-width:2.5px}
     .slot{flex-direction:column;align-items:flex-start}
   }
+
+  /* Animated signature logo */
+  .sig-wrap{position:relative;width:clamp(250px,36vw,430px);margin:clamp(10px,2vw,22px) auto 0;cursor:pointer}
+  .sig-wrap img.sig-img{width:100%;display:block;-webkit-mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%));mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%))}
+  .sig-heart{position:absolute;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(200,20,50,.45))}
+  .sig-heart svg{width:100%;display:block}
+  .sig-pen{position:absolute;width:11px;height:11px;border-radius:50%;background:#c0392b;box-shadow:0 0 14px 4px rgba(192,57,43,.65);opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+  .poem-page-card + .poem-page-card{margin-top:22px}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
@@ -447,13 +455,13 @@
   .bio-info dd{margin:0;color:var(--ink-deep);font-size:16.5px;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
   .bio-info a{color:inherit;text-decoration:none}
   .bio-info a:hover,.bio-info a:focus-visible{text-decoration:underline;text-underline-offset:4px}
-  .bio-media{display:grid;grid-template-columns:minmax(230px,360px) 1fr;gap:clamp(20px,3.5vw,40px);align-items:stretch}
+  .bio-media{display:grid;grid-template-columns:1fr;gap:clamp(20px,3.5vw,32px)}
   .bio-media video,.bio-media img{
     display:block;width:100%;height:100%;border:3px solid var(--ink-soft);border-radius:18px;
     background:#1c0d13;object-fit:cover;
   }
-  .bio-media video{aspect-ratio:9/16;max-height:640px}
-  .bio-media img{min-height:100%}
+  .bio-media video{aspect-ratio:848/480;height:auto;object-fit:contain}
+  .bio-media img{height:auto;aspect-ratio:16/10}
   .bio-pages{margin-top:32px}
   .bio-pages h4{
     font-family:"Bebas Neue",sans-serif;font-weight:400;color:var(--ink-soft);
@@ -480,7 +488,7 @@
     .logo-n{font-size:10px}
     .bio-info{grid-template-columns:1fr}
     .bio-media{grid-template-columns:1fr}
-    .bio-media video{max-height:560px}
+    .bio-media video{max-height:none}
     .bio-media img{height:auto;aspect-ratio:16/10}
   }
 
@@ -518,6 +526,14 @@
   .poem-page-author{display:block;margin-top:10px;font-size:15px;color:#8a7355}
   .poem-page-open{display:inline-block;margin-top:26px;font-size:17px;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
   .writing-view .poem{margin-top:0}
+
+  /* Animated signature logo */
+  .sig-wrap{position:relative;width:clamp(250px,36vw,430px);margin:clamp(10px,2vw,22px) auto 0;cursor:pointer}
+  .sig-wrap img.sig-img{width:100%;display:block;-webkit-mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%));mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%))}
+  .sig-heart{position:absolute;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(200,20,50,.45))}
+  .sig-heart svg{width:100%;display:block}
+  .sig-pen{position:absolute;width:11px;height:11px;border-radius:50%;background:#c0392b;box-shadow:0 0 14px 4px rgba(192,57,43,.65);opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+  .poem-page-card + .poem-page-card{margin-top:22px}
   @media (prefers-reduced-motion:reduce){
     .logo-orbit,.logo-n,.cute-emoji{animation:none}
     .bio-data-panel{animation:none}
@@ -549,6 +565,7 @@
   <!-- Hero -->
   <section class="hero">
     <h1>NADIM AL HASAN</h1>
+    <div class="sig-wrap" id="sigWrap" title="Replay signature animation" role="img" aria-label="Nadim signature logo"><img class="sig-img" id="sigImg" src="signature.png" alt="" /><div class="sig-heart" id="sigH1" style="left:55.5%;top:39%;width:14%;transform:translate(-50%,-50%) rotate(6deg)" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="gsigH1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9183a"/></linearGradient></defs><path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 18 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" fill="url(#gsigH1)"/></svg></div><div class="sig-heart" id="sigH2" style="left:14.2%;top:69.5%;width:18%;transform:translate(-50%,-50%) rotate(-14deg)" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="gsigH2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9183a"/></linearGradient></defs><path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 18 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" fill="url(#gsigH2)"/></svg></div><div class="sig-pen" id="sigPen"></div></div>
     <p class="welcome">Welcome to my world</p>
     <p class="roles">Digital Creator<span class="sep">|</span>Government Employee<span class="sep">|</span>Writer &amp; Editor</p>
     <a class="scroll-cue" href="#portrait">Scroll to Explore
@@ -947,6 +964,11 @@
         <span class="poem-page-author">— জীবন্মৃত</span>
         <span class="poem-page-open">কবিতাটি পড়ুন &rsaquo;</span>
       </button>
+      <button class="poem-page-card" type="button" data-go="poem2" lang="bn">
+        <span class="poem-page-name">আত্মবিলীন</span>
+        <span class="poem-page-author">— জীবন্মৃত</span>
+        <span class="poem-page-open">কবিতাটি পড়ুন &rsaquo;</span>
+      </button>
     </div>
     <div class="writing-view" data-view="poem" hidden>
 
@@ -986,6 +1008,18 @@
       </article>
 
     </div>
+    <div class="writing-view" data-view="poem2" hidden>
+      <article class="poem" lang="bn">
+        <h3>আত্মবিলীন</h3>
+        <p class="poem-author">— জীবন্মৃত</p>
+        <div class="poem-rule" aria-hidden="true"></div>
+        <div class="poem-body">
+          <p>আমার হারানোর ভয় নেই,<br />আমি নিজেকে হারিয়েছি<br />অন্ধকারে বহুবার।</p>
+          <p>আমার নিজেকে খুঁজে পাওয়ার ইচ্ছে নেই,<br />আমি স্বেচ্ছায় নিজেকে বিলিয়ে দিই<br />মিথ্যে ছায়ার মায়ায়।</p>
+          <p>আমাকে অন্ধকারের ভয় দেখিয়ো না আর<br />আমি অন্ধকার প্রিয় মানুষ,<br />আমার হারানোর ভয়ও নেই আর..!</p>
+        </div>
+      </article>
+    </div>
   </div>
 <script>
   (function () {
@@ -998,7 +1032,8 @@
     var crumbs = {
       writing: 'WRITING',
       poems: 'WRITING › নাদিমের কবিতা',
-      poem: 'WRITING › নাদিমের কবিতা › শেষ বার্তা'
+      poem: 'WRITING › নাদিমের কবিতা › শেষ বার্তা',
+      poem2: 'WRITING › নাদিমের কবিতা › আত্মবিলীন'
     };
     var stack = ['writing'];
     function show(view) {
@@ -1010,7 +1045,7 @@
       overlay.scrollTop = 0;
     }
     function open(view) {
-      stack = view === 'poem' ? ['writing', 'poems', 'poem'] : ['writing'];
+      stack = (view === 'poem' || view === 'poem2') ? ['writing', 'poems', view] : ['writing'];
       overlay.hidden = false;
       document.body.style.overflow = 'hidden';
       show(stack[stack.length - 1]);
@@ -1088,6 +1123,88 @@
     }
     requestAnimationFrame(frame);
   })();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('sigWrap'); if(!wrap) return;
+  var sig=document.getElementById('sigImg'),pen=document.getElementById('sigPen');
+  var hearts=[document.getElementById('sigH1'),document.getElementById('sigH2')];
+  var polys=['polygon(50% 50%,0 0,38% 0)','polygon(50% 50%,38% 0,62% 0)','polygon(50% 50%,62% 0,100% 0)','polygon(50% 50%,100% 0,100% 42%)','polygon(50% 50%,100% 42%,82% 78%)','polygon(50% 50%,82% 78%,50% 100%)','polygon(50% 50%,50% 100%,18% 78%)','polygon(50% 50%,18% 78%,0 42%)','polygon(50% 50%,0 42%,0 0)'];
+  var dirs=[[-46,-40],[-8,-54],[40,-42],[56,-6],[44,34],[6,54],[-38,38],[-56,2],[-44,-30]];
+  hearts.forEach(function(h){
+    h._main=h.querySelector('svg');
+    h._shards=polys.map(function(poly){
+      var c=h._main.cloneNode(true);
+      c.style.position='absolute';c.style.left='0';c.style.top='0';c.style.width='100%';
+      c.style.clipPath=poly;c.style.opacity='0';c.style.pointerEvents='none';
+      h.appendChild(c);return c;
+    });
+  });
+  var raf=null,timers=[],anims=[],phase=0;
+  function clearAll(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];anims.forEach(function(a){a.cancel();});anims=[];
+    hearts.forEach(function(h){h.style.opacity=0;if(h._main)h._main.style.opacity=1;h._shards.forEach(function(sh){sh.style.opacity=0;});});}
+  function breakHeart(h){
+    var base=h.style.transform;
+    h.style.opacity=1;h._main.style.opacity=1;
+    h._shards.forEach(function(sh){sh.style.opacity=0;sh.style.transform='translate(0,0) rotate(0deg)';});
+    anims.push(h.animate([
+      {transform:base+' scale(1)',opacity:1},
+      {transform:base+' scale(1.24)',opacity:1,offset:.75},
+      {transform:base+' scale(1.2) rotate(-2deg)',opacity:1,offset:.88},
+      {transform:base+' scale(1.3) rotate(2deg)',opacity:1}
+    ],{duration:1200,easing:'ease-in-out',fill:'forwards'}));
+    timers.push(setTimeout(function(){
+      h._main.style.opacity=0;
+      h._shards.forEach(function(sh,i){
+        sh.style.opacity=1;var d=dirs[i];
+        anims.push(sh.animate([
+          {transform:'translate(0,0) rotate(0deg)',opacity:1},
+          {transform:'translate('+d[0]+'%,'+(d[1]+30)+'%) rotate('+(i%2?42:-42)+'deg)',opacity:0}
+        ],{duration:850,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}));
+      });
+    },1250));
+  }
+  function formHeart(h){
+    var base=h.style.transform;
+    h._shards.forEach(function(sh){sh.style.opacity=0;});
+    h._main.style.opacity=1;
+    anims.push(h.animate([
+      {transform:base+' scale(.12)',opacity:0},
+      {transform:base+' scale(.4)',opacity:.85,offset:.4},
+      {transform:base+' scale(.75)',opacity:1,offset:.75},
+      {transform:base+' scale(1.06)',opacity:1,offset:.92},
+      {transform:base+' scale(1)',opacity:1}
+    ],{duration:2300,easing:'ease-out',fill:'forwards'}));
+  }
+  function heartLoop(){
+    if(phase===0){breakHeart(hearts[0]);formHeart(hearts[1]);}
+    else{breakHeart(hearts[1]);formHeart(hearts[0]);}
+    phase=1-phase;
+    timers.push(setTimeout(heartLoop,2900));
+  }
+  function play(){
+    clearAll();phase=0;
+    var t0=performance.now(),dur=3600;
+    function frame(t){
+      var k=Math.min(1,(t-t0)/dur);
+      var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      sig.style.setProperty('--p',(e*104-4)+'%');
+      pen.style.opacity=k<1?1:0;
+      pen.style.left=(4+e*92)+'%';
+      pen.style.top=(62-Math.sin(e*Math.PI*5)*22-e*18)+'%';
+      if(k<1){raf=requestAnimationFrame(frame);}
+      else{
+        sig.style.setProperty('--p','110%');
+        timers.push(setTimeout(function(){formHeart(hearts[0]);formHeart(hearts[1]);timers.push(setTimeout(heartLoop,2500));},350));
+      }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  wrap.addEventListener('click',play);
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    sig.style.setProperty('--p','110%');hearts.forEach(function(h){h.style.opacity=1;});
+  }else{setTimeout(play,500);}
+})();
 </script>
 </body>
 </html>

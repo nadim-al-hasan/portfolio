@@ -73,7 +73,7 @@
   header{
     position:fixed;inset:0 0 auto 0;z-index:40;
     display:flex;align-items:center;justify-content:space-between;
-    padding:18px clamp(20px,5vw,72px);
+    padding:10px clamp(20px,5vw,72px);
     pointer-events:none;
   }
   header>*{pointer-events:auto}
@@ -361,7 +361,8 @@
   }
 
   /* Animated signature logo */
-  .sig-wrap{position:relative;width:clamp(250px,36vw,430px);margin:clamp(10px,2vw,22px) auto 0;cursor:pointer}
+  .sig-logo{display:block;pointer-events:auto;text-decoration:none}
+  .sig-wrap{position:relative;width:clamp(104px,14vw,138px);margin:0;cursor:pointer}
   .sig-wrap img.sig-img{width:100%;display:block;-webkit-mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%));mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%))}
   .sig-heart{position:absolute;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(200,20,50,.45))}
   .sig-heart svg{width:100%;display:block}
@@ -528,7 +529,8 @@
   .writing-view .poem{margin-top:0}
 
   /* Animated signature logo */
-  .sig-wrap{position:relative;width:clamp(250px,36vw,430px);margin:clamp(10px,2vw,22px) auto 0;cursor:pointer}
+  .sig-logo{display:block;pointer-events:auto;text-decoration:none}
+  .sig-wrap{position:relative;width:clamp(104px,14vw,138px);margin:0;cursor:pointer}
   .sig-wrap img.sig-img{width:100%;display:block;-webkit-mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%));mask-image:linear-gradient(100deg,#000 var(--p,0%),transparent calc(var(--p,0%) + 6%))}
   .sig-heart{position:absolute;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 8px rgba(200,20,50,.45))}
   .sig-heart svg{width:100%;display:block}
@@ -543,7 +545,7 @@
 <body>
 
 <header>
-  <a class="monogram" href="#top" aria-label="Nadim Al Hasan — back to top"><span class="logo-ah">AH</span><span class="logo-orbit" aria-hidden="true"><span class="logo-n">N</span></span></a>
+  <a class="sig-logo" href="#top" aria-label="Nadim Al Hasan — back to top"><div class="sig-wrap" id="sigWrap" title="Replay signature animation" role="img" aria-label="Nadim signature logo"><img class="sig-img" id="sigImg" src="signature.png" alt="" /><div class="sig-heart" id="sigH1" style="left:55.5%;top:39%;width:14%;transform:translate(-50%,-50%) rotate(6deg)" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="gsigH1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9183a"/></linearGradient></defs><path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 18 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" fill="url(#gsigH1)"/></svg></div><div class="sig-heart" id="sigH2" style="left:14.2%;top:69.5%;width:18%;transform:translate(-50%,-50%) rotate(-14deg)" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="gsigH2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9183a"/></linearGradient></defs><path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 18 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" fill="url(#gsigH2)"/></svg></div><div class="sig-pen" id="sigPen"></div></div></a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay">
     <span id="menuLabel">Menu</span>
     <span class="bars" aria-hidden="true"><span></span><span></span></span>
@@ -565,7 +567,6 @@
   <!-- Hero -->
   <section class="hero">
     <h1>NADIM AL HASAN</h1>
-    <div class="sig-wrap" id="sigWrap" title="Replay signature animation" role="img" aria-label="Nadim signature logo"><img class="sig-img" id="sigImg" src="signature.png" alt="" /><div class="sig-heart" id="sigH1" style="left:55.5%;top:39%;width:14%;transform:translate(-50%,-50%) rotate(6deg)" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="gsigH1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9183a"/></linearGradient></defs><path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 18 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" fill="url(#gsigH1)"/></svg></div><div class="sig-heart" id="sigH2" style="left:14.2%;top:69.5%;width:18%;transform:translate(-50%,-50%) rotate(-14deg)" aria-hidden="true"><svg viewBox="0 0 100 92"><defs><linearGradient id="gsigH2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9183a"/></linearGradient></defs><path d="M50 86 C20 62 4 44 4 27 C4 12 15 3 28 3 C39 3 47 9 50 18 C53 9 61 3 72 3 C85 3 96 12 96 27 C96 44 80 62 50 86 Z" fill="url(#gsigH2)"/></svg></div><div class="sig-pen" id="sigPen"></div></div>
     <p class="welcome">Welcome to my world</p>
     <p class="roles">Digital Creator<span class="sep">|</span>Government Employee<span class="sep">|</span>Writer &amp; Editor</p>
     <a class="scroll-cue" href="#portrait">Scroll to Explore
